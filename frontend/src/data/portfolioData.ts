@@ -8,7 +8,7 @@ export const PORTFOLIO_DATA = {
     headline: "Building fast full-stack web applications and practical ML pipelines.",
     intro:
       "I build end-to-end web applications, REST APIs, and applied ML/NLP pipelines using React, Node.js, FastAPI, and SQL/NoSQL databases.",
-    
+    supporting: "",
     resumePath: "/resume.pdf",
   },
   about: {
