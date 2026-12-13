@@ -1095,29 +1095,31 @@ export function HomePage(_props: HomePageProps) {
                   </button>
                 </div>
 
-                <div className="inspect-modal__card !mb-3 !p-3 flex-1 flex flex-col min-h-0">
-                  <div className="inspect-modal__meta-row w-full justify-between mb-2">
+                <div className="inspect-modal__card mb-4 !p-3 flex flex-col">
+                  <div className="inspect-modal__meta-row w-full justify-between mb-3">
                     <span className="inspect-modal__year">Issued: {inspectCred.year}</span>
                     <span className="inspect-modal__ref">
                       Credential ID: {inspectCred.credentialId || inspectCred.id}
                     </span>
                   </div>
-                  {inspectCred.credentialPath &&
-                    (/\.(png|jpe?g|webp|gif|svg)$/i.test(inspectCred.credentialPath) ? (
-                      <img
-                        src={inspectCred.credentialPath}
-                        alt={inspectCred.title}
-                        className="w-full h-auto max-h-[70vh] object-contain mx-auto rounded-md"
-                      />
-                    ) : (
-                      <div className="w-full h-[66vh] sm:h-[70vh] rounded-md overflow-hidden border border-white/15 bg-[#070a10]">
+                  {inspectCred.credentialPath && (
+                    <div className="w-full overflow-hidden rounded-md flex items-center justify-center bg-[#070a10] border border-white/10">
+                      {/\.(png|jpe?g|webp|gif|svg)$/i.test(inspectCred.credentialPath) ? (
+                        <img
+                          src={inspectCred.credentialPath}
+                          alt={inspectCred.title}
+                          draggable={false}
+                          className="w-full h-auto max-h-[58vh] md:max-h-[65vh] object-contain mx-auto select-none pointer-events-none"
+                        />
+                      ) : (
                         <iframe
                           title={inspectCred.title}
-                          className="w-full h-full border-0"
-                          src={`${inspectCred.credentialPath}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+                          className="w-full h-[58vh] md:h-[65vh] border-0"
+                          src={`${inspectCred.credentialPath}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
                         />
-                      </div>
-                    ))}
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="inspect-modal__actions shrink-0">

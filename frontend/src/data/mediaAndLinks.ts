@@ -19,11 +19,11 @@ export const PORTFOLIO_MEDIA = {
     "palm-oil-simulator": "/images/projects/palm-oil-simulator.svg",
   } as Record<string, string>,
   certificates: {
-    cdacSecurity: "/certificates/cdac-ethical-hacking-training.pdf",
-    dsaCpp: "/certificates/dsa-cpp-bootcamp.pdf",
-    genAiWebinar: "/certificates/genai-projects-webinar.pdf",
-    inamigosSelection: "/certificates/internshala-graphic-design-selection.pdf",
-    inamigosInternship: "/certificates/inamigos-graphic-design-internship.pdf",
+    cdacSecurity: "/certificates/cdac-ethical-hacking-training.png",
+    dsaCpp: "/certificates/dsa-cpp-bootcamp.png",
+    genAiWebinar: "/certificates/genai-projects-webinar.png",
+    inamigosSelection: "/certificates/internshala-graphic-design-selection.png",
+    inamigosInternship: "/certificates/inamigos-graphic-design-internship.png",
   },
 } as const;
 
