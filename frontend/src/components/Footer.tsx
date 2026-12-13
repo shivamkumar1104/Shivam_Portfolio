@@ -4,7 +4,7 @@ import { SiGithub } from "react-icons/si";
 
 interface FooterProps {
   email: string;
-  onOpenResume: () => void;
+  onOpenResume?: () => void;
 }
 
 const footerNav = [
@@ -16,7 +16,7 @@ const footerNav = [
   { label: "Contact", href: "#contact" },
 ];
 
-export function Footer({ email, onOpenResume }: FooterProps) {
+export function Footer({ email }: FooterProps) {
   return (
     <footer
       className="site-footer"
@@ -103,14 +103,15 @@ export function Footer({ email, onOpenResume }: FooterProps) {
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="site-footer__pill-btn"
-                  onClick={onOpenResume}
                   title="View Resume"
                 >
                   <FileDown aria-hidden="true" size={14} /> Resume
-                </button>
+                </a>
               </li>
             </ul>
 

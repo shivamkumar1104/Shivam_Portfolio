@@ -12,7 +12,7 @@ export const PORTFOLIO_DATA = {
       "From booking workflows and NLP-powered resume analysis to authenticated APIs, I work across the interface, backend, and data layer.",
     // availability:
     //   "Open to Software Engineer Intern, SDE, Full-Stack, and entry-level roles. Graduating March 2027.",
-    resumePath: "/Shivam_Kumar_Resume.pdf",
+    resumePath: "/resume.pdf",
   },
   about: {
     paragraphs: [
@@ -171,92 +171,87 @@ export const PORTFOLIO_DATA = {
   achievements: [
     {
       id: "sih-2025",
+      credentialId: "SIH-2025-FINALIST",
       title: "National Grand Finalist: Smart India Hackathon 2025",
       issuer: "Ministry of Education, Government of India",
       year: "2025",
-      description:
-        "Selected for the National Grand Finale in a six-member team for building the Palm-Oil Tariff Simulator, demonstrating rapid engineering execution under strict deadlines.",
     },
     {
       id: "dsa-cp",
+      credentialId: "LC-HR-300",
       title: "300+ DSA Problems Solved & 5-Star Problem Solving",
       issuer: "LeetCode (Java) & HackerRank (Python)",
       year: "Ongoing",
-      description:
-        "Solved over 300 algorithmic challenges on LeetCode in Java and achieved a 5-star badge in Problem Solving (Python) on HackerRank.",
     },
     {
       id: "cdac-security",
+      credentialId: "1647/336689/CG/(26)/2025",
       title: "Ethical Hacking & Penetration Testing Certification",
       issuer: "C-DAC Noida",
       year: "2025",
-      description:
-        "Completed training in security fundamentals, network analysis, and vulnerability assessment, applying these principles directly to secure web APIs.",
       credentialPath: "/certificates/cdac-ethical-hacking-training.pdf",
     },
     {
       id: "gcp-genai",
+      credentialId: "GDSC-GGV-2024",
       title: "Google Cloud Generative AI Study Jams",
       issuer: "Google Developer Student Clubs (GDSC) GGV",
       year: "2024",
-      description:
-        "Completed hands-on labs covering cloud infrastructure, generative AI workflows, and LLM application tooling.",
     },
     {
       id: "letsupgrade-dsa",
+      credentialId: "LU-DSA-CPP-2024",
       title: "DSA with C++ Bootcamp",
       issuer: "LetsUpgrade",
       year: "Certificate",
-      description: "Completed a focused bootcamp in data structures and algorithms using C++.",
       credentialPath: "/certificates/dsa-cpp-bootcamp.pdf",
     },
     {
       id: "coding-ninjas-genai",
+      credentialId: "CN-IITB-GENAI-2025",
       title: "Top 5 GenAI Projects to Crack 25 LPA+ Roles in 2026",
       issuer: "Coding Ninjas × AI Community, IIT Bombay",
       year: "Certificate",
-      description: "Participated in a webinar on building generative AI projects for careers.",
       credentialPath: "/certificates/genai-projects-webinar.pdf",
     },
     {
       id: "inamigos-graphic-design-selection",
+      credentialId: "jels7nd5um_",
       title: "Graphic Design Internship Selection",
       issuer: "Internshala · InAmigos Foundation",
       year: "Certificate",
-      description: "Selected for a graphic design internship at InAmigos Foundation.",
       credentialPath: "/certificates/internshala-graphic-design-selection.pdf",
     },
     {
       id: "inamigos-graphic-design",
+      credentialId: "U 8530 OCT 2020 NPL 010641",
       title: "Graphic Design Internship",
       issuer: "InAmigos Foundation",
       year: "Certificate",
-      description: "Completed a graphic design internship with InAmigos Foundation.",
       credentialPath: "/certificates/inamigos-graphic-design-internship.pdf",
     },
     {
       id: "ggv-graphic-design-workshop",
+      credentialId: "GGV-IIIE-GD-2024",
       title: "Graphic Design Workshop",
       issuer: "IIIE Student Chapter, Guru Ghasidas Vishwavidyalaya",
       year: "Certificate",
-      description: "Participated in a graphic design workshop at the university.",
       credentialPath: "/certificates/ggv-graphic-design-workshop.pdf",
     },
     {
       id: "gfg-ai-ml-workshop",
+      credentialId: "1d543d14c411466e9ec2ac264173ab5a",
       title: "AI & ML Roadmap Technical Workshop",
       issuer: "GeeksforGeeks",
       year: "Certificate",
-      description:
-        "Participated in a technical workshop on the AI and ML roadmap. The certificate is issued to Shivam Barnwal.",
       credentialPath: "/certificates/gfg-ai-ml-workshop.pdf",
     },
     {
       id: "inamigos-web-development",
+      credentialId: "U85300CT2020NPL010641",
       title: "Web Development Internship",
       issuer: "InAmigos Foundation",
       year: "2026",
-      description: "Completed a web development internship from May 6 to May 23, 2026.",
       credentialPath: "/certificates/inamigos-web-development-internship.pdf",
     },
   ],

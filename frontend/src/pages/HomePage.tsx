@@ -241,7 +241,7 @@ function getCompanyMonogram(org: string): string {
 }
 
 function classifyAchievement(item: AchievementItem): Exclude<CredentialCategory, "All"> {
-  const text = `${item.title} ${item.issuer} ${item.description}`.toLowerCase();
+  const text = `${item.title} ${item.issuer}`.toLowerCase();
   if (text.includes("hackathon") || text.includes("finalist")) return "Hackathons";
   if (text.includes("badge") || text.includes("dsa") || text.includes("5-star") || text.includes("study jams")) {
     return "Skill Badges";
@@ -250,10 +250,10 @@ function classifyAchievement(item: AchievementItem): Exclude<CredentialCategory,
 }
 
 interface HomePageProps {
-  onOpenResume: () => void;
+  onOpenResume?: () => void;
 }
 
-export function HomePage({ onOpenResume }: HomePageProps) {
+export function HomePage(_props: HomePageProps) {
   const [selectedProject, setSelectedProject] = useState<{
     project: ProjectItem;
     index: number;
@@ -539,15 +539,16 @@ export function HomePage({ onOpenResume }: HomePageProps) {
               >
                 View my projects <ArrowDownRight aria-hidden="true" size={17} />
               </a>
-              <button
-                type="button"
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hero-icon-link"
                 aria-label="View resume"
-                title="View Resume (In-Page)"
-                onClick={onOpenResume}
+                title="Resume (PDF)"
               >
                 <Download aria-hidden="true" size={19} />
-              </button>
+              </a>
               <a
                 href="#contact"
                 className="hero-icon-link"
@@ -969,7 +970,9 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                       <div className="coverflow-card__body">
                         <Award size={26} className="coverflow-card__award-icon" />
                         <h4>{item.title}</h4>
-                        <p>{item.description}</p>
+                        <p className="font-mono text-xs text-slate-400">
+                          REF #{item.credentialId || item.id}
+                        </p>
                       </div>
                       <div className="coverflow-card__footer-badge">
                         <CheckCircle2 size={13} />
@@ -1059,55 +1062,73 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           )}
         </div>
 
-        {/* Lightbox Inspect Modal — Opens Certificate Inside Website */}
-        {inspectCred && (
-          <div
-            className="connect-modal-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="inspect-cred-title"
-            onClick={() => setInspectCred(null)}
-          >
-            <div className="connect-modal inspect-modal" onClick={(e) => e.stopPropagation()}>
-              <div className="connect-modal__header">
-                <div>
-                  <p className="eyebrow">
-                    {inspectCred.issuer} · REF #{inspectCred.id.toUpperCase()}
-                  </p>
-                  <h3 id="inspect-cred-title">{inspectCred.title}</h3>
-                </div>
-                <button
-                  type="button"
-                  className="header-icon-btn"
-                  aria-label="Close inspection modal"
-                  onClick={() => setInspectCred(null)}
-                >
-                  <X size={18} />
-                </button>
-              </div>
-              <div className="inspect-modal__card">
-                <div className="inspect-modal__meta-row">
-                  <span className="inspect-modal__year">Issued: {inspectCred.year}</span>
-                  <span className="inspect-modal__ref">Credential ID: {inspectCred.id}</span>
-                </div>
-                <p className="inspect-modal__desc">{inspectCred.description}</p>
-                {inspectCred.credentialPath && (
-                  <div className="inspect-modal__viewer">
-                    <iframe
-                      title={inspectCred.title}
-                      src={`${inspectCred.credentialPath}#toolbar=0&navpanes=0`}
-                    />
+        {/* Lightbox Inspect Modal — Full-View Responsive Certificate Preview via Portal */}
+        {inspectCred &&
+          createPortal(
+            <div
+              className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="inspect-cred-title"
+              onClick={() => setInspectCred(null)}
+            >
+              <div
+                className="w-full max-w-4xl max-h-[94dvh] flex flex-col rounded-2xl bg-[#0B0F19] border border-white/15 p-4 sm:p-5 shadow-2xl overflow-hidden"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-start justify-between gap-4 pb-3 mb-3 border-b border-white/10 shrink-0">
+                  <div className="min-w-0">
+                    <p className="eyebrow">
+                      {inspectCred.issuer} · REF #{inspectCred.credentialId || inspectCred.id}
+                    </p>
+                    <h3 id="inspect-cred-title" className="text-base sm:text-lg font-semibold text-white m-0">
+                      {inspectCred.title}
+                    </h3>
                   </div>
-                )}
+                  <button
+                    type="button"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-red-600/30 border border-white/15 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                    aria-label="Close inspection modal"
+                    onClick={() => setInspectCred(null)}
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                <div className="inspect-modal__card !mb-3 !p-3 flex-1 flex flex-col min-h-0">
+                  <div className="inspect-modal__meta-row w-full justify-between mb-2">
+                    <span className="inspect-modal__year">Issued: {inspectCred.year}</span>
+                    <span className="inspect-modal__ref">
+                      Credential ID: {inspectCred.credentialId || inspectCred.id}
+                    </span>
+                  </div>
+                  {inspectCred.credentialPath &&
+                    (/\.(png|jpe?g|webp|gif|svg)$/i.test(inspectCred.credentialPath) ? (
+                      <img
+                        src={inspectCred.credentialPath}
+                        alt={inspectCred.title}
+                        className="w-full h-auto max-h-[70vh] object-contain mx-auto rounded-md"
+                      />
+                    ) : (
+                      <div className="w-full h-[66vh] sm:h-[70vh] rounded-md overflow-hidden border border-white/15 bg-[#070a10]">
+                        <iframe
+                          title={inspectCred.title}
+                          className="w-full h-full border-0"
+                          src={`${inspectCred.credentialPath}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+                        />
+                      </div>
+                    ))}
+                </div>
+
+                <div className="inspect-modal__actions shrink-0">
+                  <span className="cert-scroll-card__verified">
+                    <CheckCircle2 size={15} /> Verified Credential
+                  </span>
+                </div>
               </div>
-              <div className="inspect-modal__actions">
-                <span className="cert-scroll-card__verified">
-                  <CheckCircle2 size={15} /> Verified Credential
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
+            </div>,
+            document.body,
+          )}
       </section>
 
       {/* 7. EDUCATION */}

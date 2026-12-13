@@ -40,10 +40,11 @@ export interface ProjectItem {
 
 export interface AchievementItem {
   id: string;
+  credentialId?: string;
   title: string;
   issuer: string;
   year: string;
-  description: string;
+  description?: string;
   credentialPath?: string;
 }
 

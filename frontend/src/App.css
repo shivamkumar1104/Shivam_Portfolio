@@ -3506,3 +3506,9 @@ body::before {
 .connect-modal textarea:focus {
   border-color: #dc2626 !important;
 }
+
+/* Full-view certificate modal without internal scrollbars */
+.inspect-modal__card {
+  padding: 16px;
+  margin-bottom: 12px;
+}

@@ -48,10 +48,11 @@ export function ResumeModal({ open, resumePath, onClose }: ResumeModalProps) {
           <div className="case-study-modal__actions">
             <a
               href={resumePath}
-              download="Shivam_Kumar_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn--primary btn--small"
             >
-              <Download size={14} /> Download PDF
+              <Download size={14} /> Open / Download PDF
             </a>
             <button
               type="button"
