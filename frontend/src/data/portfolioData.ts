@@ -4,14 +4,11 @@ export const PORTFOLIO_DATA = {
   hero: {
     greeting: "Hi, I'm",
     name: "Shivam Kumar",
-    role: "SOFTWARE ENGINEER | FULL-STACK DEVELOPER",
-    headline: "Full-stack systems engineered for low latency and clean execution.",
+    role: "FULL-STACK DEVELOPER  |  AI / ML ENGINEER",
+    headline: "Building fast full-stack web applications and practical ML pipelines.",
     intro:
-      "I architect end-to-end web applications, event-driven APIs, and applied NLP/ML pipelines using React, Node.js, FastAPI, and SQL/NoSQL databases.",
-    supporting:
-      "From booking workflows and NLP-powered resume analysis to authenticated APIs, I work across the interface, backend, and data layer.",
-    // availability:
-    //   "Open to Software Engineer Intern, SDE, Full-Stack, and entry-level roles. Graduating March 2027.",
+      "I build end-to-end web applications, REST APIs, and applied ML/NLP pipelines using React, Node.js, FastAPI, and SQL/NoSQL databases.",
+    
     resumePath: "/resume.pdf",
   },
   about: {

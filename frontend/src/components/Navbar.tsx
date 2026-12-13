@@ -11,6 +11,7 @@ import {
   // Sun,
   UserRound,
 } from "lucide-react";
+import { ResumeDropdown } from "./ResumeDropdown";
 
 const navItems = [
   { name: "Home", icon: House, id: "home" },
@@ -169,6 +170,7 @@ export function Navbar() {
               <span>{name}</span>
             </a>
           ))}
+          <ResumeDropdown variant="nav" align="right" />
         </nav>
 
         <div className="site-header__actions">
@@ -274,6 +276,7 @@ export function Navbar() {
                     <span>{name}</span>
                   </a>
                 ))}
+                <ResumeDropdown variant="mobile-nav" onSelect={() => setMenuOpen(false)} />
               </nav>
             )}
           </div>

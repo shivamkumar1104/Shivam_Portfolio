@@ -1,6 +1,7 @@
-import { ArrowUp, FileDown, Mail } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
 import { SiGithub } from "react-icons/si";
+import { ResumeDropdown } from "./ResumeDropdown";
 
 interface FooterProps {
   email: string;
@@ -103,15 +104,7 @@ export function Footer({ email }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="site-footer__pill-btn"
-                  title="View Resume"
-                >
-                  <FileDown aria-hidden="true" size={14} /> Resume
-                </a>
+                <ResumeDropdown variant="pill" align="right" direction="up" />
               </li>
             </ul>
 

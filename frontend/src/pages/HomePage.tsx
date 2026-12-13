@@ -22,7 +22,6 @@ import {
   Code2,
   Cpu,
   Database,
-  Download,
   ExternalLink,
   GitBranch,
   Globe,
@@ -73,6 +72,7 @@ import type { AchievementItem, ProjectItem } from "../types/portfolio";
 import { AstrolabeClock } from "../components/AstrolabeClock";
 import { CodingProfiles } from "../components/CodingProfiles";
 import { ProjectModal } from "../components/ProjectModal";
+import { ResumeDropdown } from "../components/ResumeDropdown";
 import { SectionHeader } from "../components/SectionHeader";
 import { SkillBadge } from "../components/SkillBadge";
 import { SpotlightCard } from "../components/SpotlightCard";
@@ -527,7 +527,7 @@ export function HomePage(_props: HomePageProps) {
             </p>
             <h1 className="hero-section__name text-left">{hero.name}</h1>
             <p className="hero-role-bar font-mono text-xs sm:text-sm tracking-[0.14em] text-slate-400 uppercase mt-2 mb-4">
-              SOFTWARE ENGINEER <span className="text-red-500 font-bold mx-1.5">|</span> FULL-STACK DEVELOPER
+              FULL-STACK DEVELOPER <span className="text-red-500 font-bold mx-1.5">|</span> AI / ML ENGINEER
             </p>
             <h2 className="hero-section__headline text-left">{hero.headline}</h2>
             <p className="hero-section__intro-left">{hero.intro}</p>
@@ -539,16 +539,7 @@ export function HomePage(_props: HomePageProps) {
               >
                 View my projects <ArrowDownRight aria-hidden="true" size={17} />
               </a>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-icon-link"
-                aria-label="View resume"
-                title="Resume (PDF)"
-              >
-                <Download aria-hidden="true" size={19} />
-              </a>
+              <ResumeDropdown variant="icon" align="left" />
               <a
                 href="#contact"
                 className="hero-icon-link"
